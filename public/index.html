@@ -412,7 +412,7 @@ function groupChart(m,v,items,shots){
   m.append(box);return true;
 }
 function botMsg(){const m=el('div','bot');thread.append(m);return m}
-function errText(err){return err&&err.code==='rate_limited'?'I’ve hit my research limit for the moment. Give it a minute, then send it again.':err&&err.code==='not_granted'?'AI access wasn’t allowed for this page.':'I couldn’t research that just now. Try sending it again.'}
+function errText(err){return err&&err.code==='rate_limited'?'I’ve hit my research limit for the moment. Give it a minute, then send it again.':err&&err.code==='not_granted'?'AI access wasn’t allowed for this page.':err&&err.code==='missing_api_key'?'No Anthropic API key is set up yet. Add ANTHROPIC_API_KEY to .env.local (or Vercel), then restart.':'I couldn’t research that just now. Try sending it again.'}
 /* ---------- product photos ---------- */
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,url:URL.createObjectURL(b)}):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 const PH0='A product, category or topic… or add photos to compare';
