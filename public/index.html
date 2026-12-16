@@ -129,7 +129,7 @@ footer{color:var(--soft);font-size:12px;text-align:center;padding-bottom:28px}
 .pics img{width:72px;height:72px;object-fit:cover;border-radius:12px;display:block}
 .cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .ci{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
-.ci.win{border-color:#b9c3f6;box-shadow:0 0 0 3px rgba(111,135,244,.08)}
+/* winner is marked by its tag only */
 .ci .ph{position:relative;border-radius:10px;background:#f6f6f8;height:150px;overflow:hidden}
 .ci .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .ci .ph .num{position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
@@ -380,7 +380,7 @@ function renderCompare(m,v,shots){
     tg.append(el('span','st '+vd,vd==='up'?'Trending up':vd==='down'?'Fading':'Steady'));
     if(multi&&n===win)tg.append(el('span','win-tag','Most on trend'));
     card.append(ph,el('div','nm',txt(it.what,80)),tg,el('p',null,txt(it.why,220)));
-    if(typeof it.score==='number'){const sc=el('div','sc');sc.append(el('span',null,'Trend score'),el('b',null,Math.round(it.score)+'/100'));const bar=el('div','bar'),fill=el('i');bar.append(fill);card.append(sc,bar);requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=Math.max(4,Math.min(100,it.score))+'%'))}
+    if(typeof it.score==='number'){const sc=el('div','sc');sc.append(el('span',null,'Trend score'),el('b',null,Math.round(it.score)+'/100'));const bar=el('div','bar'),fill=el('i');fill.style.background=multi?PC[n-1]:'#6f87f4';bar.append(fill);card.append(sc,bar);requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=Math.max(4,Math.min(100,it.score))+'%'))}
     box.append(card)});
   m.append(box);
   groupChart(m,v,items,shots)||demoChart(m,v);tail(m,v);
