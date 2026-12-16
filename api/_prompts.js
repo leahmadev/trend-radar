@@ -4,7 +4,7 @@ First decide whether this is a real researchable topic (a product, category, ind
 Otherwise use what you know and any search results, focus on the last 12 to 24 months, and reply with JSON only:
 {"topic":"clean topic name, under 6 words",
 "summary":"two sentences on the big picture, plain language",
-"brands":[{"name":"brand name","why":"under 18 words on why it matters here","tag":"leader" or "rising" or "alternative"}] (4 or 5 real brands: the ones leading this trend, plus 1 or 2 rising or lesser-known brands worth a look),
+"brands":[{"name":"brand name","why":"under 18 words on why it matters here","tag":"leader" or "rising" or "alternative"}] (required for every topic, even broad or non-product ones: 4 or 5 real brands, companies, labels, apps or retailers leading this space, plus 1 or 2 rising or lesser-known ones worth watching; tag at least one "rising"),
 "rising":[{"name":"trend name, under 6 words","why":"one sentence on what is happening and why, under 25 words","stage":"emerging" or "growing" or "peaking"}] (4 or 5 items),
 "fading":[{"name":"under 6 words","why":"one sentence, under 20 words"}] (2 or 3 items),
 "audience":"one sentence on who is driving it",
