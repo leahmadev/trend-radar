@@ -173,6 +173,12 @@ footer{color:var(--soft);font-size:12px;text-align:center;padding-bottom:28px}
 .lbls{display:flex;gap:6px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .lbls span{flex:1;min-width:0;text-align:center;font-size:10.5px;line-height:1.25;color:#45484f;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.01em}
 .demo .basis{margin:0;font-size:12px;color:var(--mute)}
+.brs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.br{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.br .bt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.br b{font-size:14.5px;font-weight:600}
+.br p{margin:0;font-size:13px;line-height:1.45;color:#45484f}
+.st.leader{background:#eef0fd;color:#4a5cc9}.st.rising{background:#e9f2fb;color:#2f6aa8}.st.alternative{background:#f6effd;color:#7a4fe6}
 /* ---------- chat mode ---------- */
 #home{display:none;position:fixed;z-index:11;top:14px;left:16px;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)}
 #home svg{width:16px;height:16px}
@@ -347,6 +353,11 @@ function demoChart(m,v){
 }
 function tail(m,v){
   const txt=(x,n)=>String(x||'').trim().slice(0,n);
+  const brs=(Array.isArray(v.brands)?v.brands:[]).filter(x=>x&&x.name).slice(0,6);
+  if(brs.length){const h=el('h3','g');h.append(el('i'),document.createTextNode('Brands to watch'));const g=el('div','brs');
+    brs.forEach((x,i)=>{const t=['leader','rising','alternative'].includes(x.tag)?x.tag:'leader',c=el('div','br'),top=el('div','bt');c.style.animationDelay=i*60+'ms';
+      top.append(el('b',null,txt(x.name,40)),el('span','st '+t,t==='leader'?'Leader':t==='rising'?'Rising':'Try instead'));c.append(top);if(x.why)c.append(el('p',null,txt(x.why,160)));g.append(c)});
+    m.append(h,g)}
   const imp=(Array.isArray(v.implications)?v.implications:[]).map(x=>txt(x,180)).filter(Boolean).slice(0,4);
   if(imp.length){const r=el('section','calm');r.append(el('p','dw','What it means for your team'));const ul=el('ul');imp.forEach(x=>ul.append(el('li',null,x)));r.append(ul);m.append(r)}
   const src=(Array.isArray(v.sources)?v.sources:[]).filter(x=>x&&typeof x.url==='string'&&/^https:\/\//.test(x.url)).slice(0,5);
