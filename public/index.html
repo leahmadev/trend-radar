@@ -378,7 +378,6 @@ function renderCompare(m,v,shots){
     const ph=el('div','ph'),im=new Image();im.src=p.url;im.alt='Product photo '+n;const num=el('span','num',String(n));num.style.background=PC[n-1];ph.append(im);if(multi)ph.append(num);
     const vd=['up','steady','down'].includes(it.verdict)?it.verdict:'steady',tg=el('div','tg');
     tg.append(el('span','st '+vd,vd==='up'?'Trending up':vd==='down'?'Fading':'Steady'));
-    if(multi&&n===win)tg.append(el('span','win-tag','Most on trend'));
     card.append(ph,el('div','nm',txt(it.what,80)),tg,el('p',null,txt(it.why,220)));
     if(typeof it.score==='number'){const sc=el('div','sc');sc.append(el('span',null,'Trend score'),el('b',null,Math.round(it.score)+'/100'));const bar=el('div','bar'),fill=el('i');fill.style.background=multi?PC[n-1]:'#6f87f4';bar.append(fill);card.append(sc,bar);requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=Math.max(4,Math.min(100,it.score))+'%'))}
     box.append(card)});
