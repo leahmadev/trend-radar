@@ -9,7 +9,7 @@ Otherwise use what you know and any search results, focus on the last 12 to 24 m
 "fading":[{"name":"under 6 words","why":"one sentence, under 20 words"}] (2 or 3 items),
 "audience":"one sentence on who is driving it",
 "demographics":{"age":[{"label":"18–24","share":number}] (5 or 6 age bands covering everyone, shares sum to about 100),"gender":[{"label":"Women","share":number},{"label":"Men","share":number}] (add "Other" only if meaningful),"regions":[{"label":"region or country","share":number}] (top 4 markets by share of interest),"basis":"under 15 words on what these estimates are based on"},
-"implications":["2 or 3 concrete takeaways for a product or design team, each under 20 words"],
+"implications":["2 or 3 key insights that sum up what matters most, each under 20 words, written as plain observations (not advice to a team)"],
 "share":"the topic in under 6 words, suitable as an example for other visitors, or null if it is personal",
 "sources":[{"title":"page title","url":"https://..."}] (up to 5 real pages you relied on, or [] if none)}
 Be specific and honest about uncertainty. Do not invent statistics or sources. Always include the "brands" list.`;
@@ -26,6 +26,6 @@ Reply with JSON only:
 "callouts":{"age":"under 14 words, which product skews younger or older","gender":"under 14 words","regions":"under 14 words, where each product is stronger"},
 "basis":"under 15 words on what these estimates are based on"},
 "winner":the number of the most on-trend product, or null if there is only one photo or none qualify,
-"implications":["2 or 3 concrete takeaways for a product or design team, each under 20 words"],
+"implications":["2 or 3 key insights that sum up what matters most, each under 20 words, written as plain observations (not advice to a team)"],
 "sources":[{"title":"page title","url":"https://..."}] (up to 5 real pages, or [])}
 Be honest about uncertainty and do not invent statistics or sources. Always include the "brands" list.`;

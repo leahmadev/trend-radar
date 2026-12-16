@@ -359,7 +359,7 @@ function tail(m,v){
       top.append(el('b',null,txt(x.name,40)),el('span','st '+t,t==='leader'?'Leader':t==='rising'?'Rising':'Try instead'));c.append(top);if(x.why)c.append(el('p',null,txt(x.why,160)));g.append(c)});
     m.append(h,g)}
   const imp=(Array.isArray(v.implications)?v.implications:[]).map(x=>txt(x,180)).filter(Boolean).slice(0,4);
-  if(imp.length){const r=el('section','calm');r.append(el('p','dw','What it means for your team'));const ul=el('ul');imp.forEach(x=>ul.append(el('li',null,x)));r.append(ul);m.append(r)}
+  if(imp.length){const r=el('section','calm');r.append(el('p','dw','Key insights'));const ul=el('ul');imp.forEach(x=>ul.append(el('li',null,x)));r.append(ul);m.append(r)}
   const src=(Array.isArray(v.sources)?v.sources:[]).filter(x=>x&&typeof x.url==='string'&&/^https:\/\//.test(x.url)).slice(0,5);
   if(src.length){const sd=el('div','src');sd.append(el('span',null,'Sources'));src.forEach(x=>{const a=el('a',null,txt(x.title,70)||new URL(x.url).hostname);a.href=x.url;a.target='_blank';a.rel='noopener';sd.append(a)});m.append(sd)}
   else m.append(el('p','nosrc','Based on the AI’s general knowledge — no live sources were checked for this one.'));
@@ -474,7 +474,7 @@ $('#form').addEventListener('submit',async e=>{
     if(v.audience){const h3=el('h3','a');h3.append(el('i'),document.createTextNode('Who’s driving it'));m.append(h3,el('p',null,txt(v.audience,240)))}
     demoChart(m,v);
     const imp=(Array.isArray(v.implications)?v.implications:[]).map(x=>txt(x,180)).filter(Boolean).slice(0,4);
-    if(imp.length){const r=el('section','calm');r.append(el('p','dw','What it means for your team'));const ul=el('ul');imp.forEach(x=>ul.append(el('li',null,x)));r.append(ul);m.append(r)}
+    if(imp.length){const r=el('section','calm');r.append(el('p','dw','Key insights'));const ul=el('ul');imp.forEach(x=>ul.append(el('li',null,x)));r.append(ul);m.append(r)}
     const src=(Array.isArray(v.sources)?v.sources:[]).filter(x=>x&&typeof x.url==='string'&&/^https:\/\//.test(x.url)).slice(0,5);
     if(src.length){const sd=el('div','src');sd.append(el('span',null,'Sources'));src.forEach(x=>{const a=el('a',null,txt(x.title,70)||new URL(x.url).hostname);a.href=x.url;a.target='_blank';a.rel='noopener';sd.append(a)});m.append(sd)}
     else m.append(el('p','nosrc','Based on the AI’s general knowledge — no live sources were checked for this one.'));

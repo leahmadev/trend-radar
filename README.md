@@ -1,6 +1,6 @@
 # Trend Radar
 
-An AI trend research tool. Type a product, category or topic and get what's rising, what's fading, who's driving it and what it means for a product team, plus the brands leading it and a few to watch. Or upload up to 4 product photos and ask which one is more on trend: you get side-by-side cards with trend scores, plus an audience snapshot comparing age, gender and top markets for each product.
+An AI trend research tool. Type a product, category or topic and get what's rising, what's fading, who's driving it and the key insights, plus the brands leading it and a few to watch. Or upload up to 4 product photos and ask which one is more on trend: you get side-by-side cards with trend scores, plus an audience snapshot comparing age, gender and top markets for each product.
 
 Built by Leah Ma as a portfolio project.
 
