@@ -353,7 +353,7 @@ function demoChart(m,v){
 }
 function tail(m,v){
   const txt=(x,n)=>String(x||'').trim().slice(0,n);
-  const brs=(Array.isArray(v.brands)?v.brands:[]).filter(x=>x&&x.name).slice(0,6);
+  const brRaw=v.brands||v.topBrands||v.brandSuggestions||[];const brs=(Array.isArray(brRaw)?brRaw:[]).map(x=>typeof x==='string'?{name:x}:x&&{...x,name:x.name||x.brand}).filter(x=>x&&x.name).slice(0,6);
   if(brs.length){const h=el('h3','g');h.append(el('i'),document.createTextNode('Brands to watch'));const g=el('div','brs');
     brs.forEach((x,i)=>{const t=['leader','rising','alternative'].includes(x.tag)?x.tag:'leader',c=el('div','br'),top=el('div','bt');c.style.animationDelay=i*60+'ms';
       top.append(el('b',null,txt(x.name,40)),el('span','st '+t,t==='leader'?'Leader':t==='rising'?'Rising':'Try instead'));c.append(top);if(x.why)c.append(el('p',null,txt(x.why,160)));g.append(c)});
